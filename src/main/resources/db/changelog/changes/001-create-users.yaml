@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-users
+      author: elsever
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column: { name: id, type: BIGSERIAL, constraints: { primaryKey: true } }
+              - column: { name: name, type: VARCHAR(255) }
+              - column: { name: role, type: VARCHAR(20) }
+              - column: { name: active, type: BOOLEAN }
+              - column: { name: created_at, type: TIMESTAMP }
