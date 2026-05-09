@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-reservations
+      author: elsever
+      changes:
+        - createTable:
+            tableName: reservations
+            columns:
+              - column: { name: id, type: BIGSERIAL, constraints: { primaryKey: true } }
+              - column: { name: user_id, type: BIGINT }
+              - column: { name: movie_id, type: BIGINT }
+              - column: { name: status, type: VARCHAR(20) }
+              - column: { name: created_at, type: TIMESTAMP }
+              - column: { name: approved_at, type: TIMESTAMP }
+
+        - addForeignKeyConstraint:
+            constraintName: fk_reservation_user
+            baseTableName: reservations
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+
+        - addForeignKeyConstraint:
+            constraintName: fk_reservation_movie
+            baseTableName: reservations
+            baseColumnNames: movie_id
+            referencedTableName: movies
+            referencedColumnNames: id
